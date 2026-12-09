@@ -1,0 +1,58 @@
+#include <iostream>
+
+using namespace std;
+
+int maxRise(const int a[], int n);       // Прототип для Задания 3
+void redistribute(int a[][4], int rows); // Прототип для Задания 4
+
+int main() {
+setlocale(LC_ALL, "Russian");
+
+// ========================================== ЗАДАНИЕ 1.
+cout << "=== ЗАДАНИЕ 1 ===" << endl;
+const int N = 5; // Предположим, что остановок 5 
+int stops[N];
+int totalSum = 0; 
+
+cout << "Введите пассажиропоток на " << N << " остановках (от 0 до 100):" << endl;
+for (int i = 0; i < N; i++) {
+    cout << "Остановка " << i + 1 << ": ";
+    cin >> stops[i];
+    while (stops[i] < 0 || stops[i] > 100) {
+        cout << "Ошибка! Введите число от 0 до 100: ";
+        cin >> stops[i];
+    }
+    totalSum += stops[i];
+}
+
+// 1.1 Поиск первой остановки, где накопленная сумма достигает половины
+if (totalSum == 0) {
+    cout << "Общая сумма равна 0, результат: -1" << endl;
+} else {
+    int currentSum = 0;
+    int halfStopIndex = -1; 
+    
+    for (int i = 0; i < N; i++) {
+        currentSum += stops[i]; 
+        
+        // Если накопленная сумма >= половины от общей И мы еще не нашли остановку
+        // (totalSum / 2.0 используем, чтобы было дробное деление, например 15 / 2 = 7.5)
+        if (currentSum >= totalSum / 2.0 && halfStopIndex == -1) {
+            halfStopIndex = i; // Запоминаем индекс этой остановки
+        }
+    }
+    // Выводим индекс + 1, так как для людей остановки считаются с 1, а не с 0
+    cout << "Первая остановка, достигшая половины потока: " << halfStopIndex + 1 << endl;
+}
+
+// 1.2 Число остановок с потоком выше среднего
+double average = (double)totalSum / N; 
+int aboveAverageCount = 0;
+
+for (int i = 0; i < N; i++) {
+    if (stops[i] > average) { 
+        aboveAverageCount++;
+    }
+}
+cout << "Число остановок с потоком выше среднего: " << aboveAverageCount << endl << endl;
+
