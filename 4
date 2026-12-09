@@ -1,0 +1,61 @@
+// ========================================== ЗАДАНИЕ 4.
+cout << "=== ЗАДАНИЕ 4 ===" << endl;
+cout << "Матрица ДО redistribute:" << endl;
+for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) cout << routes[i][j] << "\t";
+    cout << endl;
+}
+
+// Вызываем функцию, передаем наш массив 4х4 и количество строк (4)
+redistribute(routes, 4);
+
+cout << "Матрица ПОСЛЕ redistribute (мин и макс в каждой строке поменялись):" << endl;
+for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) cout << routes[i][j] << "\t";
+    cout << endl;
+}
+
+return 0;
+}
+
+// ======================================= ЗАДАНИЕ 3.
+int maxRise(const int a[], int n) {
+int maxDiff = 0; 
+
+for (int i = 1; i < n; i++) {
+    // Считаем разницу между текущей остановкой и предыдущей
+    int diff = a[i] - a[i - 1]; 
+    
+    if (diff > 0 && diff > maxDiff) {
+        maxDiff = diff; // Обновляем максимальный рост
+    }
+}
+
+return maxDiff; 
+}
+
+//================================== ЗАДАНИЕ 4.
+void redistribute(int a[][4], int rows) {
+for (int i = 0; i < rows; i++) {
+int minIndex = 0; 
+int maxIndex = 0; 
+
+    // Ищем ПЕРВЫЙ минимальный и ПЕРВЫЙ максимальный элементы в строке
+    for (int j = 1; j < 4; j++) {
+        if (a[i][j] < a[i][minIndex]) {
+            minIndex = j;
+        }
+        if (a[i][j] > a[i][maxIndex]) {
+            maxIndex = j;
+        }
+    }
+    
+    // Если индексы не совпадают, меняем их местами
+    if (minIndex != maxIndex) {
+        int temp = a[i][minIndex];       // Кладем минимум во временную переменную
+        a[i][minIndex] = a[i][maxIndex]; // На место минимума ставим максимум
+        a[i][maxIndex] = temp;           // На место максимума ставим то, что было в temp (минимум)
+    }
+    // Если индексы совпали (например, в строке все числа одинаковые), ничего не делаем
+}
+}
