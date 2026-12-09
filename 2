@@ -1,0 +1,62 @@
+// ========================================== ЗАДАНИЕ 2.
+cout << "=== ЗАДАНИЕ 2 ===" << endl;
+int routes[4][4]; 
+
+cout << "Введите пассажиров (0..100) для 4 маршрутов за 4 рейса:" << endl;
+for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) {
+        cout << "Маршрут " << i + 1 << ", Рейс " << j + 1 << ": ";
+        cin >> routes[i][j];
+        while (routes[i][j] < 0 || routes[i][j] > 100) {
+            cout << "Ошибка! Введите число от 0 до 100: ";
+            cin >> routes[i][j];
+        }
+    }
+}
+
+// 2.1 Сумма каждого маршрута (сумма по строкам)
+cout << "--- Сумма каждого маршрута ---" << endl;
+for (int i = 0; i < 4; i++) {
+    int routeSum = 0;
+    for (int j = 0; j < 4; j++) {
+        routeSum += routes[i][j];
+    }
+    cout << "Маршрут " << i + 1 << ": " << routeSum << " пассажиров" << endl;
+}
+
+// 2.2 Рейс с максимальной суммой по маршрутам (сумма по столбцам)
+// Т.е. нам нужно сложить данные каждого рейса по всем 4 маршрутам
+int maxTripSum = -1;
+int bestTripIndex = -1;
+
+for (int j = 0; j < 4; j++) { 
+    int currentTripSum = 0;
+    for (int i = 0; i < 4; i++) { 
+        currentTripSum += routes[i][j];
+    }
+    if (currentTripSum > maxTripSum) {
+        maxTripSum = currentTripSum;
+        bestTripIndex = j;
+    }
+}
+cout << "Рейс с максимальной суммой по всем маршрутам: Рейс " << bestTripIndex + 1 
+     << " (сумма: " << maxTripSum << ")" << endl;
+
+// 2.3 Число маршрутов, где КАЖДЫЙ рейс перевёз не менее 20 пассажиров
+int goodRoutesCount = 0;
+for (int i = 0; i < 4; i++) { // Проверяем каждый маршрут (строку)
+    bool isAllTripsGood = true; // Предполагаем, что маршрут хороший
+    
+    for (int j = 0; j < 4; j++) {
+        if (routes[i][j] < 20) { 
+            isAllTripsGood = false; 
+            break; 
+        }
+    }
+    
+    if (isAllTripsGood) {
+        goodRoutesCount++;
+    }
+}
+cout << "Число маршрутов, где каждый рейс перевёз не менее 20 человек: " << goodRoutesCount << endl << endl;
+
